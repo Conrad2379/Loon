@@ -9,7 +9,7 @@
 ├── Loon.conf          # Loon 3.5+ 完整主配置文件（含 14 个策略组、21 条远程规则、5 个基础插件）
 ├── Rules/
 │   ├── US.list        # 美国专属规则（自维护 + AI 合集 / eBay / PayPal / TikTok，共 455 条）→ 住宅IP
-│   ├── UK.list        # 英国专属规则（自维护模板，预留英国银行与 Wi-Fi Calling 示例）→ 英国节点
+│   ├── UK.list        # 英国专属规则（Lloyds / Monzo / iFAST Global Bank，共 16 条）→ 英国节点
 │   └── HK.list        # 香港专属规则（中银香港 / 汇丰香港 / 众安银行 / 八达通 / AlipayHK / CSL(HKT) / Spotify，共 65 条）→ 香港节点
 ├── .gitignore
 └── README.md
@@ -84,7 +84,7 @@ https://raw.githubusercontent.com/Conrad2379/Loon/main/Loon.conf
 直接编辑仓库中的以下文件并提交，在 Loon 中刷新远程规则即可生效：
 
 - [`Rules/US.list`](./Rules/US.list)：需要走 **住宅IP** 的高风控域名/规则（已内置 AI 合集、eBay、PayPal、TikTok）
-- [`Rules/UK.list`](./Rules/UK.list)：需要走 **英国节点** 的域名/规则（如英国银行、英国 Wi-Fi Calling）
+- [`Rules/UK.list`](./Rules/UK.list)：需要走 **英国节点** 的域名/规则（已内置 Lloyds、Monzo、iFAST Global Bank）
 - [`Rules/HK.list`](./Rules/HK.list)：需要走 **香港节点** 的域名/规则（已内置港行 App、八达通、AlipayHK、CSL(HKT) Wi-Fi Calling、Spotify）
 
 ---

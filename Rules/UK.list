@@ -1,12 +1,31 @@
 # ==============================================================================
 # 英国专属分流规则（Loon 原生语法）
-# 按需补充英国银行、运营商（如 giffgaff / Three UK / Vodafone UK / Monzo / Barclays）或本地服务域名
+# 覆盖：Lloyds Bank（小马银行）/ Monzo / iFAST Global Bank（奕丰英国）
+# 说明：美区与英国 PayPal 共用 paypal.com，因更常用美区 PayPal，PayPal 规则统一保留在 Rules/US.list（走住宅IP）
 # ==============================================================================
-# 英国地区运营商（MCC 234）Wi-Fi Calling / ePDG 网关（如需拉起英卡 Wi-Fi Calling，取消下方注释）
-# DOMAIN-SUFFIX, mcc234.pub.3gppnetwork.org
 
-# 示例：
-# DOMAIN-SUFFIX, giffgaff.com
-# DOMAIN-SUFFIX, monzo.com
-# DOMAIN-SUFFIX, hsbc.co.uk
-# GEOIP, GB, no-resolve
+# -------------------- Lloyds Bank (小马银行) --------------------
+DOMAIN-SUFFIX, lloydsbank.com
+DOMAIN-SUFFIX, lloydsbank.co.uk
+DOMAIN-SUFFIX, lloydsbankinggroup.com
+
+# -------------------- Monzo --------------------
+DOMAIN-SUFFIX, monzo.com
+DOMAIN-SUFFIX, monzo.me
+DOMAIN-SUFFIX, monzo.app.link
+DOMAIN, monzo.statuspage.io
+DOMAIN-SUFFIX, mondo.co.uk
+
+# -------------------- iFAST Global Bank (奕丰英国) --------------------
+DOMAIN-SUFFIX, ifastgb.com
+DOMAIN-SUFFIX, ifastglobalview.com
+DOMAIN-SUFFIX, ifastcorp.com
+DOMAIN-SUFFIX, fundsupermart.com
+DOMAIN, igb-ai-cs-communication-app-prod.azurewebsites.net
+DOMAIN, communication-services-igb-ai-cs-prod.uk.communication.azure.com
+DOMAIN, jylcpxrv.r.eu-west-2.awstrack.me
+DOMAIN-SUFFIX, zimperium.com
+
+# -------------------- 英国运营商 Wi-Fi Calling（按需取消注释） --------------------
+# 英国地区运营商（MCC 234）VoWiFi / ePDG 网关
+# DOMAIN-SUFFIX, mcc234.pub.3gppnetwork.org
