@@ -1,0 +1,12 @@
+# ==============================================================================
+# 英国专属分流规则（Loon 原生语法）
+# 按需补充英国银行、运营商（如 giffgaff / Three UK / Vodafone UK / Monzo / Barclays）或本地服务域名
+# ==============================================================================
+# 英国地区运营商（MCC 234）Wi-Fi Calling / ePDG 网关（如需拉起英卡 Wi-Fi Calling，取消下方注释）
+# DOMAIN-SUFFIX, mcc234.pub.3gppnetwork.org
+
+# 示例：
+# DOMAIN-SUFFIX, giffgaff.com
+# DOMAIN-SUFFIX, monzo.com
+# DOMAIN-SUFFIX, hsbc.co.uk
+# GEOIP, GB, no-resolve

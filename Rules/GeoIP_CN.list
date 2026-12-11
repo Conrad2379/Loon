@@ -1,0 +1,2 @@
+# 中国大陆 GeoIP 兜底规则（置于 [Remote Rule] 最末行，避免抢在远程 IP-CIDR 规则之前匹配）
+GEOIP, CN
