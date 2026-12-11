@@ -1,6 +1,6 @@
 # ==============================================================================
 # 香港专属分流规则（Loon 原生语法）
-# 迁移自 Conrad2379/QuantumultX/Rules，整合香港银行 / CSL Wi-Fi Calling / Spotify
+# 覆盖：中银香港 / 汇丰香港 / 众安银行 / 八达通 / AlipayHK / CSL(HKT) Wi-Fi Calling / Spotify
 # ==============================================================================
 
 # -------------------- 中银香港 (BOCHK) --------------------
@@ -8,14 +8,20 @@ DOMAIN-SUFFIX, bochk.com
 DOMAIN-SUFFIX, bochkonline.com
 DOMAIN, bochk01.etdsinfo.com
 DOMAIN, bochk02.etdsinfo.com
+DOMAIN, bochk01.etnet.com.hk
+DOMAIN, bochk02.etnet.com.hk
+DOMAIN, bochkapp01.etnet.com.hk
+DOMAIN, bochk.yundzh.com
+DOMAIN, saaszhhk.yundzh.com
 
 # -------------------- 汇丰香港 (HSBC HK) --------------------
 DOMAIN-SUFFIX, hsbc.com.hk
 DOMAIN, hsbc.edge.sdk.awswaf.com
-DOMAIN, c-hsbc.lytics.io
+DOMAIN, log-58144bf0.we-stats.com
 
 # -------------------- 众安银行 (ZA Bank) --------------------
 DOMAIN-SUFFIX, za.group
+DOMAIN-SUFFIX, zabank.com.hk
 DOMAIN-SUFFIX, zainvest.group
 DOMAIN-SUFFIX, zajourney.com
 DOMAIN-SUFFIX, zaticdn.com
@@ -31,8 +37,17 @@ DOMAIN-SUFFIX, octopusrewards.com.hk
 DOMAIN, octopus.queue-it.net
 DOMAIN, octopus.data.adobedc.net
 
-# -------------------- 香港 CSL 运营商与 Wi-Fi Calling --------------------
+# -------------------- AlipayHK / 蚂蚁银行香港 --------------------
+DOMAIN-SUFFIX, alipay.hk
+DOMAIN-SUFFIX, alipayhk.com
+DOMAIN-SUFFIX, antbank.hk
+DOMAIN-SUFFIX, marmot-cloud.com
+DOMAIN, myh2hk.alipay.com
+
+# -------------------- 香港 CSL (HKT) 与 Wi-Fi Calling --------------------
 DOMAIN-SUFFIX, hkcsl.com
+DOMAIN-SUFFIX, hkt.com
+DOMAIN-SUFFIX, theclub.com.hk
 # 香港地区运营商（MCC 454，含 CSL MNC 000/019）VoWiFi / ePDG 网关
 DOMAIN-SUFFIX, mcc454.pub.3gppnetwork.org
 

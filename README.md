@@ -10,7 +10,7 @@
 ├── Rules/
 │   ├── US.list        # 美国专属规则（自维护 + AI 合集 / eBay / PayPal / TikTok，共 455 条）→ 住宅IP
 │   ├── UK.list        # 英国专属规则（自维护模板，预留英国银行与 Wi-Fi Calling 示例）→ 英国节点
-│   └── HK.list        # 香港专属规则（BOCHK / HSBC HK / ZA Bank / Octopus / CSL / Wi-Fi Calling / Spotify，共 52 条）→ 香港节点
+│   └── HK.list        # 香港专属规则（中银香港 / 汇丰香港 / 众安银行 / 八达通 / AlipayHK / CSL(HKT) / Spotify，共 65 条）→ 香港节点
 ├── .gitignore
 └── README.md
 ```
@@ -85,7 +85,7 @@ https://raw.githubusercontent.com/Conrad2379/Loon/main/Loon.conf
 
 - [`Rules/US.list`](./Rules/US.list)：需要走 **住宅IP** 的高风控域名/规则（已内置 AI 合集、eBay、PayPal、TikTok）
 - [`Rules/UK.list`](./Rules/UK.list)：需要走 **英国节点** 的域名/规则（如英国银行、英国 Wi-Fi Calling）
-- [`Rules/HK.list`](./Rules/HK.list)：需要走 **香港节点** 的域名/规则（已内置港行 App、CSL/HK Wi-Fi Calling、Spotify）
+- [`Rules/HK.list`](./Rules/HK.list)：需要走 **香港节点** 的域名/规则（已内置港行 App、八达通、AlipayHK、CSL(HKT) Wi-Fi Calling、Spotify）
 
 ---
 
