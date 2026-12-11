@@ -1,7 +1,7 @@
 # ==============================================================================
-# 美国专属分流规则（Loon 原生语法）
-# 按需补充美国银行、券商、运营商（如 T-Mobile / Ultra Mobile / Chase / Amex）或本地服务域名
-# （eBay / PayPal / TikTok 已在主配置中独立引用并指向住宅IP）
+# 美国专属分流规则（Loon 原生语法，统一指向 住宅IP）
+# 按需补充美国银行、券商、运营商（如 Chase / Amex / Schwab / T-Mobile / Ultra Mobile）或高风控美区服务
+# （AI合集 / eBay / PayPal / TikTok 已在主配置中自动订阅并同走 住宅IP）
 # ==============================================================================
 # 美国地区运营商（MCC 310）Wi-Fi Calling / ePDG 网关（如需拉起美卡 Wi-Fi Calling，取消下方注释）
 # DOMAIN-SUFFIX, mcc310.pub.3gppnetwork.org
