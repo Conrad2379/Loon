@@ -1,0 +1,5 @@
+# 自定义直连规则（优先于所有上游远程规则生效）
+# 支持语法：DOMAIN, DOMAIN-SUFFIX, DOMAIN-KEYWORD, IP-CIDR, IP-CIDR6
+# 示例：
+# DOMAIN-SUFFIX, example.cn
+# IP-CIDR, 192.168.100.0/24, no-resolve
