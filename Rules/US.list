@@ -1,15 +1,23 @@
 # ==============================================================================
 # 美国专属分流规则（Loon 原生语法，统一指向 住宅IP）
-# 包含：个人自定义美区规则 + AI合集 + eBay + PayPal + TikTok
+# 包含：Red Pocket Mobile + Talkatone + AI合集 + eBay + PayPal + TikTok
+# 注意：本列表指向 住宅IP（udp=false），如需拉起美卡 Wi-Fi Calling（MCC 310/311，需 UDP 500/4500），请单独写在主配置 [Rule] 并指向支持 UDP 的节点
 # ==============================================================================
 
-# -------------------- 个人自定义美区规则（在此添加） --------------------
-# 美国地区运营商（MCC 310）Wi-Fi Calling / ePDG 网关（如需拉起美卡 Wi-Fi Calling，取消下方注释）
-# DOMAIN-SUFFIX, mcc310.pub.3gppnetwork.org
-# 示例：美区银行 / 券商 / 运营商
-# DOMAIN-SUFFIX, chase.com
-# DOMAIN-SUFFIX, americanexpress.com
-# DOMAIN-SUFFIX, ultramobile.com
+# -------------------- Red Pocket Mobile --------------------
+DOMAIN-SUFFIX, redpocket.com
+DOMAIN-SUFFIX, goredpocket.com
+DOMAIN-SUFFIX, redpocketmobile.com
+
+# -------------------- Talkatone --------------------
+DOMAIN-SUFFIX, talkatone.com
+DOMAIN-SUFFIX, tktn.be
+DOMAIN-SUFFIX, tktn.at
+IP-CIDR, 50.117.27.0/24, no-resolve
+IP-CIDR, 63.251.124.0/24, no-resolve
+IP-CIDR, 69.46.75.0/24, no-resolve
+IP-CIDR, 205.164.56.0/24, no-resolve
+IP-CIDR, 216.172.154.0/24, no-resolve
 
 # -------------------- AI 合集 (来源: fmz200/wool_scripts AI.list) (128 条) --------------------
 AND, ((DOMAIN-KEYWORD, chatgpt-async-webps-prod-), (DOMAIN-SUFFIX, webpubsub.azure.com))
