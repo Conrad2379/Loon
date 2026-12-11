@@ -2,3 +2,6 @@
 Thumbs.db
 *.local
 *.secret.conf
+*.p12
+*.pem
+*.key
