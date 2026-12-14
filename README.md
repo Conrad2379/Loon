@@ -2,18 +2,30 @@
 
 个人自用 **Loon 3.5+** 完整配置文件与自定义分流规则库，严格遵循 [Loon 官方文档](https://nsloon.app/docs/intro)（2026 标准），面向「**机场订阅 + 自建中转（DMIT）+ 落地住宅 IP 链式代理**」多地区精细分流场景。
 
-## 仓库结构
+> **iOS / macOS 一键导入**：[点此通过 Loon 通用链接导入 `Loon.conf`](https://www.nsloon.com/openloon/import?sub=https%3A%2F%2Fraw.githubusercontent.com%2FConrad2379%2FLoon%2Fmain%2FLoon.conf)
+
+---
+
+## 仓库结构与订阅直链
 
 ```text
 .
-├── Loon.conf          # Loon 3.5+ 完整主配置文件（含 14 个策略组、21 条远程规则、5 个基础插件）
+├── Loon.conf          # Loon 3.5+ 完整主配置文件（14 策略组 / 21 远程规则 / 5 基础插件）
 ├── Rules/
 │   ├── US.list        # 美国专属规则（Red Pocket / Talkatone / AI 合集 / eBay / PayPal / TikTok，共 466 条）→ 住宅IP
 │   ├── UK.list        # 英国专属规则（Lloyds / Monzo / iFAST Global Bank，共 16 条）→ 英国节点
 │   └── HK.list        # 香港专属规则（中银香港 / 汇丰香港 / 众安银行 / 八达通 / AlipayHK / CSL(HKT) / Spotify，共 65 条）→ 香港节点
+├── LICENSE
 ├── .gitignore
 └── README.md
 ```
+
+| 文件 | 用途 | Raw 订阅地址 |
+|---|---|---|
+| [`Loon.conf`](./Loon.conf) | 主配置（全量） | `https://raw.githubusercontent.com/Conrad2379/Loon/main/Loon.conf` |
+| [`Rules/US.list`](./Rules/US.list) | 美国专属 → `住宅IP` | `https://raw.githubusercontent.com/Conrad2379/Loon/main/Rules/US.list` |
+| [`Rules/UK.list`](./Rules/UK.list) | 英国专属 → `英国节点` | `https://raw.githubusercontent.com/Conrad2379/Loon/main/Rules/UK.list` |
+| [`Rules/HK.list`](./Rules/HK.list) | 香港专属 → `香港节点` | `https://raw.githubusercontent.com/Conrad2379/Loon/main/Rules/HK.list` |
 
 ---
 
@@ -21,10 +33,10 @@
 
 - **100% 对齐 Loon 3.5.1+ 官方规范**：零弃用参数；采用 Rewrite v2 表达式语法、原生 `[Proxy Chain]`、`ip-mode = v4-only` + `ipv6-vif = off`、`disconnect-on-policy-change = true` 与严格 MITM 上游证书校验（`skip-server-cert-verify = false`）。
 - **三类节点彻底隔离管理**：
-  - **机场节点**（`[Remote Proxy]` → `机场订阅`）：8 个 `[Remote Filter]` 显式绑定仅筛选 `机场订阅`，自动过滤流量/到期/公告/回国/校园节点，同时兼容下划线命名、`10Gbps`/`10Gbit`/`10Gb/s` 带宽标注，避免误伤吉隆坡/仙台/南美/北美/亚美尼亚。
+  - **机场节点**（`[Remote Proxy]` → `机场订阅`）：8 个 `[Remote Filter]` 显式绑定仅筛选 `机场订阅`，自动剔除流量/到期/公告/回国/校园节点，兼容下划线命名及 `10Gbps` / `10Gbit` / `10Gb/s` 带宽标注，避免误伤吉隆坡/仙台/南美/北美/亚美尼亚。
   - **自建中转**（`[Proxy]` → `DMIT`）：不进入任何筛选器，以独立成员出现在 `住宅中转` 与 4 个业务策略组中。
   - **住宅落地**（`[Proxy]` → `住宅落地`）：不进入筛选器、不直接暴露给策略组，仅由 `[Proxy Chain]` 封装为 `住宅IP = 住宅中转, 住宅落地, udp=false` 供高风控业务调用。
-- **家宽防泄露闭环**：`PROTOCOL, QUIC, REJECT` + `disable-stun = true` + `udp-fallback-mode = REJECT` + `ip-mode = v4-only`，避免走住宅 IP 的业务因 UDP 回落或 IPv6 泄露真实归属，同时完整保留 Wi-Fi Calling（UDP 500/4500）可用性。
+- **家宽防泄露闭环**：`PROTOCOL, QUIC, REJECT` + `disable-stun = true` + `udp-fallback-mode = REJECT` + `ip-mode = v4-only`，避免走住宅 IP 的业务因 UDP 回落或 IPv6 泄露真实归属，同时保留 Wi-Fi Calling（UDP 500/4500）可用性。
 - **6 层清晰分流架构（21 条远程规则）**：
   1. **规则修正**：`Repcz/Tool` `Direct.list`（置于去广告之前，防误杀）
   2. **广告与劫持拦截**：`Cats-Team/AdRules`（`adrules.list`）+ `Hijacking` + `SystemOTA`
@@ -46,7 +58,7 @@
 
 ### 1. 导入主配置
 
-在 Loon 中进入 **配置 → 从 URL 下载配置**，填入：
+点击上方一键导入链接，或在 Loon 中进入 **配置 → 从 URL 下载配置**，填入：
 
 ```text
 https://raw.githubusercontent.com/Conrad2379/Loon/main/Loon.conf
