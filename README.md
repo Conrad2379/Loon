@@ -36,7 +36,7 @@
   - **机场节点**（`[Remote Proxy]` → `机场订阅`）：8 个 `[Remote Filter]` 显式绑定仅筛选 `机场订阅`，自动剔除流量/到期/公告/回国/校园节点，兼容下划线命名及 `10Gbps` / `10Gbit` / `10Gb/s` 带宽标注，避免误伤吉隆坡/仙台/南美/北美/亚美尼亚。
   - **自建中转**（`[Proxy]` → `DMIT`）：不进入任何筛选器，以独立成员出现在 `住宅中转` 与 4 个业务策略组中。
   - **住宅落地**（`[Proxy]` → `住宅落地`）：不进入筛选器、不直接暴露给策略组，仅由 `[Proxy Chain]` 封装为 `住宅IP = 住宅中转, 住宅落地, udp=false` 供高风控业务调用。
-- **家宽防泄露闭环**：`PROTOCOL, QUIC, REJECT` + `disable-stun = true` + `udp-fallback-mode = REJECT` + `ip-mode = v4-only`，避免走住宅 IP 的业务因 UDP 回落或 IPv6 泄露真实归属，同时保留 Wi-Fi Calling（UDP 500/4500）可用性。
+- **家宽防泄露闭环与国际邮箱直通**：`PROTOCOL, QUIC, REJECT` + `disable-stun = true` + `udp-fallback-mode = REJECT` + `ip-mode = v4-only`，避免走住宅 IP 的业务因 UDP 回落或 IPv6 泄露真实归属，同时保留 Wi-Fi Calling（UDP 500/4500）可用性；并在 `[Rule]` 内置 Gmail / Outlook / iCloud 邮件服务器直通 `住宅中转`，绕过住宅落地代理对 SMTP/IMAP 端口的封禁。
 - **6 层清晰分流架构（21 条远程规则）**：
   1. **规则修正**：`Repcz/Tool` `Direct.list`（置于去广告之前，防误杀）
   2. **广告与劫持拦截**：`Cats-Team/AdRules`（`adrules.list`）+ `Hijacking` + `SystemOTA`
