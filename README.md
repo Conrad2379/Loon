@@ -10,7 +10,7 @@
 
 ```text
 .
-├── Loon.conf          # Loon 3.5+ 完整主配置文件（14 策略组 / 21 远程规则 / 5 基础插件）
+├── Loon.conf          # Loon 3.5+ 完整主配置文件（15 策略组 / 21 远程规则 / 5 基础插件）
 ├── Rules/
 │   ├── US.list        # 美国专属规则（Red Pocket / Talkatone / AI 合集 / eBay / PayPal / TikTok，共 466 条）→ 住宅IP
 │   ├── UK.list        # 英国专属规则（Lloyds / Monzo / iFAST Global Bank，共 16 条）→ 英国节点
@@ -36,17 +36,17 @@
   - **机场节点**（`[Remote Proxy]` → `机场订阅`）：8 个 `[Remote Filter]` 显式绑定仅筛选 `机场订阅`，自动剔除流量/到期/公告/回国/校园节点，兼容下划线命名及 `10Gbps` / `10Gbit` / `10Gb/s` 带宽标注，避免误伤吉隆坡/仙台/南美/北美/亚美尼亚。
   - **自建中转**（`[Proxy]` → `DMIT`）：不进入任何筛选器，以独立成员出现在 `住宅中转` 与 4 个业务策略组中。
   - **住宅落地**（`[Proxy]` → `住宅落地`）：不进入筛选器、不直接暴露给策略组，仅由 `[Proxy Chain]` 封装为 `住宅IP = 住宅中转, 住宅落地, udp=false` 供高风控业务调用。
-- **家宽防泄露闭环与国际邮箱直通**：`PROTOCOL, QUIC, REJECT` + `disable-stun = true` + `udp-fallback-mode = REJECT` + `ip-mode = v4-only`，避免走住宅 IP 的业务因 UDP 回落或 IPv6 泄露真实归属，同时保留 Wi-Fi Calling（UDP 500/4500）可用性；并在 `[Rule]` 内置 Gmail / Outlook / iCloud 邮件服务器直通 `住宅中转`，绕过住宅落地代理对 SMTP/IMAP 端口的封禁。
+- **家宽防泄露闭环与高频避坑直通**：`PROTOCOL, QUIC, REJECT` + `disable-stun = true` + `udp-fallback-mode = REJECT` + `ip-mode = v4-only`，避免走住宅 IP 的业务因 UDP 回落或 IPv6 泄露真实归属，同时保留 Wi-Fi Calling（UDP 500/4500）可用性；在 `[Rule]` 内置 Gmail / Outlook / iCloud 邮件服务器直通 `住宅中转`（绕过住宅落地端口封禁），并将跨设备通行密钥（`cable.auth.com` 及对应 443 端口中继）单独直连并排除 Fake-IP（不影响 5223 端口 APNs 推送）。
 - **6 层清晰分流架构（21 条远程规则）**：
   1. **规则修正**：`Repcz/Tool` `Direct.list`（置于去广告之前，防误杀）
   2. **广告与劫持拦截**：`Cats-Team/AdRules`（`adrules.list`）+ `Hijacking` + `SystemOTA`
   3. **局域网与直连补充**：`Lan` + `PanVod` + `ResourceSite`
-  4. **精准业务与地域分流**：`Rules/US.list`（→ `住宅IP`）、`Rules/UK.list`（→ `英国节点`）、`Rules/HK.list`（→ `香港节点`）、`Apple推送修正`（→ `自动选择`）
+  4. **精准业务与地域分流**：`Rules/US.list`（→ `住宅IP`）、`Rules/UK.list`（→ `英国节点`）、`Rules/HK.list`（→ `香港节点`）、`Apple推送修正`（→ `Apple推送` `fallback` 容灾组）
   5. **生态、媒体与全球网站**：`Apple`、`BiliBili`、`GlobalMedia`、`Global`（`blackmatrix7` 按官方要求 `.list` + `_Domain.list` 成对订阅）
   6. **国内直连与 GeoIP 兜底**：`China` + `China_Domain` + `LoonLiteRules/direct/cn.list`（`GEOIP, CN` 置底不抢跑 IP 规则）
-- **14 个精简策略组**：
+- **15 个精简策略组**：
   - **核心（2）**：`住宅中转`（`select`）、`自动选择`（`url-test`，间隔 3600s、容差 50ms）
-  - **业务（5）**：`Apple服务`、`港台媒体`、`国际媒体`、`国际网站`、`Final分流`
+  - **业务（6）**：`Apple服务`（默认 `DIRECT`）、`Apple推送`（`fallback` 优先 `DMIT` 容灾回落 `自动选择`）、`港台媒体`、`国际媒体`、`国际网站`、`Final分流`
   - **地区（7，全手动 `select`）**：`美国节点`、`英国节点`、`香港节点`、`台湾节点`、`日本节点`、`狮城节点`、`其他节点`
 - **精简基础插件（5 个）**：
   - 默认启用：`Block_HTTPDNS.lpx`（防 HTTPDNS 绕过）、`Node_detection_tool.lpx`（长按节点测入口落地 / 地理位置 / 流媒体与 AI 解锁）
