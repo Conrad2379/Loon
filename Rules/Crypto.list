@@ -1,0 +1,39 @@
+# ==============================================================================
+# 加密货币与 Web3 专属分流规则（Loon 原生语法，统一指向 台湾节点）
+# 覆盖：Binance（币安）/ SafePal / Infini / SAVO
+# 说明：避开美国 IP 监管与地区限制，统一走台湾节点
+# ==============================================================================
+
+# -------------------- Binance (币安) --------------------
+DOMAIN-SUFFIX, appsflayer.com
+DOMAIN-SUFFIX, binance.cloud
+DOMAIN-SUFFIX, binance.com
+DOMAIN-SUFFIX, binance.info
+DOMAIN-SUFFIX, binance.me
+DOMAIN-SUFFIX, binance.org
+DOMAIN-SUFFIX, binance.vision
+DOMAIN-SUFFIX, binancecnt.com
+DOMAIN-SUFFIX, binancefuture.com
+DOMAIN-SUFFIX, bnappzh.co
+DOMAIN-SUFFIX, bnappzh.com
+DOMAIN-SUFFIX, bnbstatic.com
+DOMAIN-SUFFIX, bnbzh.ac
+DOMAIN-SUFFIX, bntrace.com
+DOMAIN-SUFFIX, saasexch.cc
+DOMAIN-SUFFIX, saasexch.com
+
+# -------------------- SafePal --------------------
+DOMAIN-SUFFIX, safepal.com
+DOMAIN-SUFFIX, safepal.io
+DOMAIN-SUFFIX, isafepal.com
+DOMAIN-SUFFIX, safepal.ch
+
+# -------------------- Infini --------------------
+DOMAIN-SUFFIX, infini.money
+DOMAIN-SUFFIX, infini.cc
+DOMAIN-SUFFIX, infinicard.com
+
+# -------------------- SAVO --------------------
+DOMAIN-SUFFIX, savo.xyz
+DOMAIN-SUFFIX, savowallet.com
+DOMAIN-SUFFIX, savopay.com
