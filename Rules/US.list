@@ -1,6 +1,6 @@
 # ==============================================================================
 # 美国专属分流规则（Loon 原生语法，统一指向 住宅IP）
-# 包含：Red Pocket Mobile + Talkatone + AI合集 + eBay + TikTok
+# 包含：Red Pocket Mobile + Talkatone + AI合集 + eBay + TikTok + 嘉信/thinkorswim + IBKR + Wise
 # 注意：本列表指向 住宅IP（udp=false），如需拉起美卡 Wi-Fi Calling（MCC 310/311，需 UDP 500/4500），请单独写在主配置 [Rule] 并指向支持 UDP 的节点
 # ==============================================================================
 
@@ -231,3 +231,24 @@ DOMAIN-SUFFIX,ttwebview.com
 DOMAIN-KEYWORD,musical.ly
 DOMAIN-KEYWORD,tiktok
 USER-AGENT,TikTok*
+
+# -------------------- Charles Schwab & thinkorswim (嘉信理财) --------------------
+DOMAIN-SUFFIX, schwab.com
+DOMAIN-SUFFIX, schwabapi.com
+DOMAIN-SUFFIX, schwabcdn.com
+DOMAIN-SUFFIX, schwabinstitutional.com
+DOMAIN-SUFFIX, thinkorswim.com
+DOMAIN-SUFFIX, tdameritrade.com
+
+# -------------------- Interactive Brokers (IBKR 盈透证券) --------------------
+DOMAIN-SUFFIX, interactivebrokers.com
+DOMAIN-SUFFIX, interactivebrokers.com.hk
+DOMAIN-SUFFIX, interactivebrokers.co.uk
+DOMAIN-SUFFIX, ibkr.com
+DOMAIN-SUFFIX, ibllc.com
+DOMAIN-SUFFIX, clientam.com
+
+# -------------------- Wise --------------------
+DOMAIN-SUFFIX, wise.com
+DOMAIN-SUFFIX, transferwise.com
+DOMAIN-SUFFIX, tw-img.com
