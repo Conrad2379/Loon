@@ -1,6 +1,6 @@
 # ==============================================================================
 # 英国专属分流规则（Loon 原生语法）
-# 覆盖：Lloyds Bank（小马银行）/ Monzo / iFAST Global Bank（奕丰英国）
+# 覆盖：Lloyds Bank（小马银行）/ Monzo / iFAST Global Bank（奕丰英国）/ CTExcel（英国电信）
 # 说明：美区与英国 PayPal 共用 paypal.com，因更常用美区 PayPal，PayPal 规则统一保留在 Rules/US.list（走住宅IP）
 # ==============================================================================
 
@@ -8,6 +8,7 @@
 DOMAIN-SUFFIX, lloydsbank.com
 DOMAIN-SUFFIX, lloydsbank.co.uk
 DOMAIN-SUFFIX, lloydsbankinggroup.com
+DOMAIN-SUFFIX, lloydsbanking.com
 
 # -------------------- Monzo --------------------
 DOMAIN-SUFFIX, monzo.com
@@ -25,6 +26,10 @@ DOMAIN, igb-ai-cs-communication-app-prod.azurewebsites.net
 DOMAIN, communication-services-igb-ai-cs-prod.uk.communication.azure.com
 DOMAIN, jylcpxrv.r.eu-west-2.awstrack.me
 DOMAIN-SUFFIX, zimperium.com
+
+# -------------------- CTExcel (中国电信英国) --------------------
+DOMAIN-SUFFIX, ctexcel.uk
+DOMAIN-SUFFIX, ctexcel.com
 
 # -------------------- 英国运营商 Wi-Fi Calling（按需取消注释） --------------------
 # 英国地区运营商（MCC 234）VoWiFi / ePDG 网关
